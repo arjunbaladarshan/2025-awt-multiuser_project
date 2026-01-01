@@ -1,10 +1,27 @@
-import { saveUser } from "@/app/actions/saveUser";
-import React from "react";
+"use client";
+import { saveUser, FormStatus } from "@/app/actions/saveUser";
+import React, { useActionState } from "react";
 
 function AddUser() {
+  const initialStatus: FormStatus = {
+    hasError: false,
+    message: "",
+  };
+  const [state, saveUserFn, isPending] = useActionState(
+    saveUser,
+    initialStatus
+  );
+
+  console.log("state = ", state);
   return (
     <>
-      <form action={saveUser}>
+      {state.hasError && (
+        <div className="alert alert-danger" role="alert">
+          {state.message}
+        </div>
+      )}
+
+      <form action={saveUserFn}>
         <table>
           <tr>
             <td>Enter Username</td>

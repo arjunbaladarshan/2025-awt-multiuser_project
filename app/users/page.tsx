@@ -33,6 +33,9 @@ async function Users() {
                 <Link href={"/users/" + u.id}>Detail</Link>
               </td>
               <td>
+                <Link href={"/users/edit/" + u.id}>Edit</Link>
+              </td>
+              <td>
                 <DeleteBtn id={u.id} deleteFn={deleteUser} />
               </td>
             </tr>
